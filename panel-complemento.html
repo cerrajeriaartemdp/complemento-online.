@@ -286,7 +286,7 @@ $('categoryPhotoList').addEventListener('click',async e=>{
 });
 $('categoryPhotoList').addEventListener('change',async e=>{if(!e.target.matches('[data-cp-file]'))return;const card=e.target.closest('[data-photo-sku]'),p=products.find(x=>x.sku===card.dataset.photoSku),file=e.target.files?.[0];if(!file||!p)return;const status=card.querySelector('[data-cp-status]');await publishGoogleProductImage(p,file,status);e.target.value='';if(status.textContent.includes('publicada'))draw()});
 })();
-</script></body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),500)}
+<\/script></body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),500)}
 let savingReceipt=false;
 async function saveReceipt(){if(!items.length){alert('Agregá productos antes de generar un comprobante.');return null}if(savingReceipt)return null;savingReceipt=true;const x=snapshot();$('posSale').disabled=true;try{const rows=await api('complemento_pos_sales','POST',{customer:x.customer,address:x.address,cuit:x.cuit,phone:x.phone,payment:x.payment,notes:x.notes,items:x.items,total:x.total});if(!Array.isArray(rows)||!rows.length)throw Error('El servidor no confirmó el guardado');const saved={...rows[0],date:rows[0].created_at};items=[];render();await loadSales();$('posStatus').textContent='✓ Venta guardada. Elegí Ver, Descargar o Enviar PDF desde el historial. Stock sin cambios.';return saved}catch(e){$('posStatus').textContent='No se generó el comprobante porque la venta no se pudo guardar: '+e.message;return null}finally{savingReceipt=false;$('posSale').disabled=false}}
 
