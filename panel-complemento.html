@@ -167,7 +167,19 @@ $('#items').addEventListener('change',async e=>{if(!e.target.matches('[data-phot
   }
  }
 
+ const verifiedProducts = new Map([
+  ['7799133016332', {
+   name: 'Carpeta A4 Mooving Stitch Good Times · Verde agua',
+   brand: 'Mooving',
+   category: 'Carpetas',
+   description: 'Carpeta escolar A4 con tapa verde agua ilustrada con Stitch, puntas redondeadas y mecanismo de dos ganchos de 40 mm.',
+   image_url: 'https://http2.mlstatic.com/D_NQ_NP_630190-MLA108162541497_032026-O.webp',
+   source: 'la ficha verificada de Complemento'
+  }]
+ ]);
+
  async function lookupBarcode(code) {
+  if (verifiedProducts.has(code)) return verifiedProducts.get(code);
   if (/^(97[89]\d{10}|\d{9}[\dX])$/.test(code)) {
    const data = await lookupJson('https://openlibrary.org/api/books?jscmd=data&format=json&bibkeys=ISBN:' + code);
    const book = data?.['ISBN:' + code];
@@ -261,6 +273,7 @@ $('#items').addEventListener('change',async e=>{if(!e.target.matches('[data-phot
    const card = openBarcodeProduct(product);
    if (card) {
     card.querySelector('.result').textContent = message;
+    if (match) card.querySelector('[data-field="price"]').focus({preventScroll: true});
    }
   } catch {
    status.textContent = 'No se pudo comprobar si el código ya existe. Volvé a buscarlo.';
